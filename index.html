@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Landing Page - Modern & Responsive</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Playwrite NZ Basic Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+NZ+Basic:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Playwrite NZ Basic Font */
+        .playwrite-nz-basic {
+            font-family: "Playwrite NZ Basic", cursive;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+        }
+        
+        .playwrite-nz-basic-bold {
+            font-family: "Playwrite NZ Basic", cursive;
+            font-optical-sizing: auto;
+            font-weight: 700;
+            font-style: normal;
+        }
+        
+        /* Custom animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="smooth-scroll bg-white dark:bg-slate-950 text-gray-900 dark:text-white transition-colors duration-300">
+    
+    <!-- ==================== NAVBAR START ==================== -->
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                        S
+                    </div>
+                    <span class="font-bold text-xl hidden sm:block playwrite-nz-basic">SaaS Pro</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition">Home</a>
+                    <a href="#features" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition">Features</a>
+                    <a href="#pricing" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition">Pricing</a>
+                    <a href="#contact" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition">Contact</a>
+                </div>
+                
+                <!-- Right Side: Dark Mode + CTA + Mobile Menu -->
+                <div class="flex items-center space-x-4">
+                    <!-- Dark Mode Toggle -->
+                    <button id="darkModeToggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-yellow-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <i class="bi bi-moon-fill dark:hidden"></i>
+                        <i class="bi bi-sun-fill hidden dark:inline"></i>
+                    </button>
+                    
+                    <!-- CTA Button -->
+                    <button class="hidden sm:block bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 rounded-lg hover:shadow-lg hover:shadow-purple-500/50 transition font-medium">
+                        Get Started
+                    </button>
+                    
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuToggle" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <i class="bi bi-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4 border-t border-gray-200 dark:border-gray-800">
+                <a href="#home" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">Home</a>
+                <a href="#features" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">Features</a>
+                <a href="#pricing" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">Pricing</a>
+                <a href="#contact" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">Contact</a>
+                <button class="w-full mt-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-4 py-2 rounded-lg font-medium">Get Started</button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- ==================== HERO SECTION START ==================== -->
+    <section id="home" class="pt-32 pb-20 md:pt-40 md:pb-32 gradient-bg relative overflow-hidden min-h-screen flex items-center">
+        <!-- Animated Background Elements -->
+        <div class="absolute top-10 right-20 w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+        <div class="absolute bottom-0 left-20 w-72 h-72 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+                
+                <!-- Left: Content -->
+                <div class="text-white space-y-6">
+                    <div class="inline-block bg-blue-500/20 backdrop-blur-md px-4 py-2 rounded-full text-sm font-medium border border-blue-400/30">
+                        <i class="bi bi-star-fill text-yellow-300 mr-2"></i>Welcome to the future
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl playwrite-nz-basic-bold leading-tight">
+                        Build Your SaaS Faster
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-blue-100 max-w-md">
+                        Create professional applications with our modern platform. Everything you need to succeed in one place.
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <button class="bg-white text-purple-600 font-bold py-3 px-8 rounded-lg hover:bg-blue-50 transition shadow-lg hover:shadow-2xl">
+                            <i class="bi bi-play-fill mr-2"></i>Start Free Trial
+                        </button>
+                        <button class="bg-white/20 backdrop-blur-md text-white border-2 border-white font-bold py-3 px-8 rounded-lg hover:bg-white/30 transition">
+                            Learn More <i class="bi bi-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="flex flex-col sm:flex-row gap-8 pt-8">
+                        <div>
+                            <p class="text-3xl font-bold">10K+</p>
+                            <p class="text-blue-100 text-sm">Active Users</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold">99.9%</p>
+                            <p class="text-blue-100 text-sm">Uptime Guaranteed</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold">24/7</p>
+                            <p class="text-blue-100 text-sm">Customer Support</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: Hero Image -->
+                <div class="hidden md:flex justify-center">
+                    <div class="float-animation relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 rounded-3xl blur-2xl opacity-30"></div>
+                        <div class="relative bg-gradient-to-br from-blue-300 to-purple-400 rounded-3xl p-8 shadow-2xl">
+                            <div class="aspect-square bg-white/10 rounded-2xl flex items-center justify-center backdrop-blur-md">
+                                <i class="bi bi-rocket-takeoff text-8xl text-white/80"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== FEATURES SECTION START ==================== -->
+    <section id="features" class="py-20 md:py-32 bg-gray-50 dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center mb-16 md:mb-20">
+                <h2 class="text-4xl md:text-5xl playwrite-nz-basic-bold mb-4">Powerful Features</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
+                    Everything you need to build, launch, and scale your application
+                </p>
+            </div>
+            
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Feature Card 1 -->
+                <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center text-white mb-6">
+                        <i class="bi bi-lightning-charge-fill text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 playwrite-nz-basic">Lightning Fast</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Optimized performance with instant load times and zero latency
+                    </p>
+                </div>
+                
+                <!-- Feature Card 2 -->
+                <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg">
+                    <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center text-white mb-6">
+                        <i class="bi bi-shield-check text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Bank-Grade Security</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Enterprise-level encryption and compliance with industry standards
+                    </p>
+                </div>
+                
+                <!-- Feature Card 3 -->
+                <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg">
+                    <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-teal-600 rounded-xl flex items-center justify-center text-white mb-6">
+                        <i class="bi bi-graph-up text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Real-Time Analytics</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Comprehensive insights and metrics to measure your success
+                    </p>
+                </div>
+                
+                <!-- Feature Card 4 -->
+                <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg">
+                    <div class="w-14 h-14 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-xl flex items-center justify-center text-white mb-6">
+                        <i class="bi bi-puzzle text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Easy Integration</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Seamless API integration with all your favorite tools
+                    </p>
+                </div>
+                
+                <!-- Feature Card 5 -->
+                <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg">
+                    <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-xl flex items-center justify-center text-white mb-6">
+                        <i class="bi bi-people-fill text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Team Collaboration</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Work together in real-time with unlimited team members
+                    </p>
+                </div>
+                
+                <!-- Feature Card 6 -->
+                <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg">
+                    <div class="w-14 h-14 bg-gradient-to-br from-rose-500 to-pink-600 rounded-xl flex items-center justify-center text-white mb-6">
+                        <i class="bi bi-cloud-check text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">99.9% Uptime</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Reliable infrastructure with automatic backups and failover
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== ABOUT SECTION START ==================== -->
+    <section id="about" class="py-20 md:py-32 bg-white dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left: Image -->
+                <div class="hidden md:flex justify-center">
+                    <div class="relative">
+                        <div class="absolute inset-0 gradient-bg rounded-3xl blur-2xl opacity-20"></div>
+                        <div class="relative bg-gradient-to-br from-purple-200 to-blue-200 dark:from-purple-900/30 dark:to-blue-900/30 rounded-3xl p-8 shadow-2xl">
+                            <div class="aspect-square bg-gradient-to-br from-purple-400 to-blue-400 dark:from-purple-600 dark:to-blue-600 rounded-2xl flex items-center justify-center">
+                                <i class="bi bi-diagram-3-fill text-8xl text-white/80"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: Content -->
+                <div class="space-y-6">
+                    <h2 class="text-4xl md:text-5xl playwrite-nz-basic-bold">Why Choose Us?</h2>
+                    
+                    <p class="text-gray-600 dark:text-gray-400 text-lg">
+                        We've spent years perfecting our platform to give you the best experience. Our team is dedicated to your success.
+                    </p>
+                    
+                    <!-- Bullet Points -->
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-6 h-6 mt-1">
+                                <div class="w-full h-full bg-gradient-to-br from-green-400 to-emerald-600 rounded-full flex items-center justify-center text-white">
+                                    <i class="bi bi-check-lg text-sm"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Proven Track Record</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Trusted by Fortune 500 companies worldwide</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-6 h-6 mt-1">
+                                <div class="w-full h-full bg-gradient-to-br from-green-400 to-emerald-600 rounded-full flex items-center justify-center text-white">
+                                    <i class="bi bi-check-lg text-sm"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Expert Support</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Dedicated team available 24/7 for your needs</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-6 h-6 mt-1">
+                                <div class="w-full h-full bg-gradient-to-br from-green-400 to-emerald-600 rounded-full flex items-center justify-center text-white">
+                                    <i class="bi bi-check-lg text-sm"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Continuous Innovation</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Regular updates with cutting-edge features</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-6 h-6 mt-1">
+                                <div class="w-full h-full bg-gradient-to-br from-green-400 to-emerald-600 rounded-full flex items-center justify-center text-white">
+                                    <i class="bi bi-check-lg text-sm"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Transparent Pricing</h4>
+                                <p class="text-gray-600 dark:text-gray-400">No hidden fees, pay only for what you use</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== PRICING SECTION START ==================== -->
+    <section id="pricing" class="py-20 md:py-32 bg-gray-50 dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center mb-16 md:mb-20">
+                <h2 class="text-4xl md:text-5xl playwrite-nz-basic-bold mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
+                    Choose the perfect plan for your business
+                </p>
+            </div>
+            
+            <!-- Pricing Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Starter Plan -->
+                <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold mb-2 playwrite-nz-basic">Starter</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">Perfect for getting started</p>
+                    
+                    <div class="mb-6">
+                        <span class="text-5xl font-bold">$29</span>
+                        <span class="text-gray-600 dark:text-gray-400 ml-2">/month</span>
+                    </div>
+                    
+                    <button class="w-full bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition mb-8">
+                        Get Started
+                    </button>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="bi bi-check-circle-fill text-green-500"></i>
+                            <span>Up to 100 projects</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="bi bi-check-circle-fill text-green-500"></i>
+                            <span>Basic analytics</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="bi bi-check-circle-fill text-green-500"></i>
+                            <span>Email support</span>
+                        </div>
+                        <div class="flex items-center space-x-3 opacity-50">
+                            <i class="bi bi-x-circle text-gray-400"></i>
+                            <span>API access</span>
+                        </div>
+                        <div class="flex items-center space-x-3 opacity-50">
+                            <i class="bi bi-x-circle text-gray-400"></i>
+                            <span>Custom integrations</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Professional Plan (Popular) -->
+                <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-2xl relative border-2 border-purple-600 transform md:scale-105">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-4 py-1 rounded-full text-sm font-bold">
+                        Most Popular
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold mb-2 playwrite-nz-basic">Professional</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">For growing businesses</p>
+                    
+                    <div class="mb-6">
+                        <span class="text-5xl font-bold">$79</span>
+                        <span class="text-gray-600 dark:text-gray-400 ml-2">/month</span>
+                    </div>
+                    
+                    <button class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold py-3 px-6 rounded-lg hover:shadow-lg hover:shadow-purple-500/50 transition mb-8">
+                        Get Started
+                    </button>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="bi bi-check-circle-fill text-green-500"></i>
+                            <span>Unlimited projects</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="bi bi-check-circle-fill text-green-500"></i>
+                            <span>Advanced analytics</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="bi bi-check-circle-fill text-green-500"></i>
+                            <span>Priority support</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="bi bi-check-circle-fill text-green-500"></i>
+                            <span>API access</span>
+                        </div>
+                        <div class="flex items-center space-x-3 opacity-50">
+                            <i class="bi bi-x-circle text-gray-400"></i>
+                            <span>Custom integrations</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Enterprise Plan -->
+                <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold mb-2 playwrite-nz-basic">Enterprise</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">For large organizations</p>
+                    
+                    <div class="mb-6">
+                        <span class="text-5xl font-bold">Custom</span>
+                        <span class="text-gray-600 dark:text-gray-400 block text-sm mt-2">Contact us for pricing</span>
+                    </div>
+                    
+                    <button class="w-full bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition mb-8">
+                        Contact Sales
+                    </button>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="bi bi-check-circle-fill text-green-500"></i>
+                            <span>Everything in Pro</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="bi bi-check-circle-fill text-green-500"></i>
+                            <span>Dedicated account manager</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="bi bi-check-circle-fill text-green-500"></i>
+                            <span>Custom integrations</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="bi bi-check-circle-fill text-green-500"></i>
+                            <span>SLA guarantee</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="bi bi-check-circle-fill text-green-500"></i>
+                            <span>On-premise deployment</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== TESTIMONIALS SECTION START ==================== -->
+    <section id="testimonials" class="py-20 md:py-32 bg-white dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center mb-16 md:mb-20">
+                <h2 class="text-4xl md:text-5xl playwrite-nz-basic-bold mb-4">Loved by Teams Worldwide</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
+                    See what our customers have to say about their experience
+                </p>
+            </div>
+            
+            <!-- Testimonials Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Testimonial 1 -->
+                <div class="card-hover bg-gray-50 dark:bg-slate-800 rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="flex space-x-1">
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-700 dark:text-gray-300 mb-6">
+                        "This platform has completely transformed how we manage our projects. The team collaboration features are unmatched!"
+                    </p>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            JD
+                        </div>
+                        <div>
+                            <p class="font-bold">John Davis</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">CEO, Tech Startup</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="card-hover bg-gray-50 dark:bg-slate-800 rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="flex space-x-1">
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-700 dark:text-gray-300 mb-6">
+                        "Incredible support team and amazing features. We've seen a 40% increase in productivity since we started using it."
+                    </p>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-rose-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            SJ
+                        </div>
+                        <div>
+                            <p class="font-bold">Sarah Johnson</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Product Manager, Fortune 500</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="card-hover bg-gray-50 dark:bg-slate-800 rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="flex space-x-1">
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                            <i class="bi bi-star-fill text-yellow-400"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-700 dark:text-gray-300 mb-6">
+                        "The best investment we've made for our company. Easy to use, powerful features, and exceptional customer service!"
+                    </p>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            MC
+                        </div>
+                        <div>
+                            <p class="font-bold">Michael Chen</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Founder, Growth Agency</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== CTA SECTION START ==================== -->
+    <section id="contact" class="py-20 md:py-32 gradient-bg relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="text-4xl md:text-5xl playwrite-nz-basic-bold text-white mb-6">
+                Ready to Get Started?
+            </h2>
+            
+            <p class="text-lg md:text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+                Join thousands of teams already using our platform to build amazing things. Start your free trial today.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-purple-600 font-bold py-4 px-8 rounded-lg hover:bg-blue-50 transition text-lg shadow-xl hover:shadow-2xl">
+                    <i class="bi bi-play-fill mr-2"></i>Start Your Free Trial
+                </button>
+                <button class="bg-white/20 backdrop-blur-md text-white border-2 border-white font-bold py-4 px-8 rounded-lg hover:bg-white/30 transition text-lg">
+                    <i class="bi bi-book mr-2"></i>View Documentation
+                </button>
+            </div>
+            
+            <p class="text-blue-100 mt-6 text-sm">
+                No credit card required. 14-day free trial.
+            </p>
+        </div>
+    </section>
+    
+    <!-- ==================== FOOTER START ==================== -->
+    <footer class="bg-gray-900 dark:bg-black text-gray-300 py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                
+                <!-- Column 1: Brand -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center text-white font-bold">
+                            S
+                        </div>
+                        <span class="font-bold text-white text-lg">SaaS Pro</span>
+                    </div>
+                    <p class="text-sm text-gray-400">
+                        Building the future of SaaS. One platform. Infinite possibilities.
+                    </p>
+                </div>
+                
+                <!-- Column 2: Product -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Product</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition">Security</a></li>
+                        <li><a href="#" class="hover:text-white transition">Roadmap</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3: Company -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition">Press</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 4: Legal -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Privacy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms</a></li>
+                        <li><a href="#" class="hover:text-white transition">Cookie Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Divider -->
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-sm text-gray-400 mb-4 md:mb-0">
+                        &copy; 2026 SaaS Pro. All rights reserved.
+                    </p>
+                    
+                    <!-- Social Links -->
+                    <div class="flex items-center space-x-6">
+                        <a href="#" class="hover:text-white transition" title="Twitter">
+                            <i class="bi bi-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="hover:text-white transition" title="LinkedIn">
+                            <i class="bi bi-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="hover:text-white transition" title="GitHub">
+                            <i class="bi bi-github text-xl"></i>
+                        </a>
+                        <a href="#" class="hover:text-white transition" title="Facebook">
+                            <i class="bi bi-facebook text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ==================== SCRIPTS START ==================== -->
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const htmlElement = document.documentElement;
+        
+        // Check for saved dark mode preference or default to light mode
+        const isDarkMode = localStorage.getItem('darkMode') === 'true';
+        
+        if (isDarkMode) {
+            htmlElement.classList.add('dark');
+        }
+        
+        darkModeToggle.addEventListener('click', () => {
+            const isDark = htmlElement.classList.contains('dark');
+            if (isDark) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('darkMode', 'false');
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('darkMode', 'true');
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when a link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Smooth scroll behavior with offset for fixed navbar
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const offsetTop = target.offsetTop - 64; // Adjust for navbar height
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Add fade-in-up animation to elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('section > div > div').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+    
+</body>
+</html>
